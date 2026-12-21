@@ -214,7 +214,8 @@ section[id] {
 
 .publication-list li + li,
 .update-list li + li,
-.timeline li + li {
+.timeline li + li,
+.earlier-updates[open] > .timeline > li:first-child {
   border-top: 1px solid var(--line);
 }
 
@@ -269,6 +270,44 @@ section[id] {
 
 .timeline time {
   font-weight: 650;
+}
+
+.earlier-updates summary,
+.updates-collapse:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-inline: auto;
+  padding-inline: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 650 0.875rem/1.5 var(--sans);
+  cursor: pointer;
+}
+
+.earlier-updates summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier-updates summary:hover,
+.updates-collapse:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.earlier-updates summary:focus-visible,
+.updates-collapse:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.earlier-updates.has-collapse-control[open] > summary,
+.earlier-updates:not([open]) .updates-open-label,
+.earlier-updates[open] .updates-closed-label {
+  display: none;
 }
 
 .site-footer {
